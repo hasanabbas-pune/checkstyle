@@ -1,0 +1,29 @@
+name: Issue 4970 clean verification
+on:
+  push:
+    branches:
+      - validation/issue-4970-clean-verify
+    paths:
+      - '.github/workflows/issue-4970-clean-verify.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out exact contribution
+        uses: actions/checkout@v7
+        with:
+          ref: 1d5f88c30df5713fa369bda62a500db76c7b4ed0
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify contribution
+        run: |
+          test "$(git rev-parse HEAD)" = "1d5f88c30df5713fa369bda62a500db76c7b4ed0"
+          ./mvnw -e --no-transfer-progress clean verify
