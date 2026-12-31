@@ -18,7 +18,7 @@ jobs:
       - name: Check out exact contribution
         uses: actions/checkout@v7
         with:
-          ref: de3ed62f4c7790ad9cd706c5008384a9b66532e5
+          ref: a7b31e5dde1e10ddae1c7dc4e97b4b07836c80b1
           persist-credentials: false
           fetch-depth: 0
       - name: Set up JDK 21
@@ -27,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Verify requested contribution commit
-        run: test "$(git rev-parse HEAD)" = "de3ed62f4c7790ad9cd706c5008384a9b66532e5"
+        run: test "$(git rev-parse HEAD)" = "a7b31e5dde1e10ddae1c7dc4e97b4b07836c80b1"
       - name: Run focused regression tests
         run: ./mvnw -e --no-transfer-progress clean test -Pno-validations -DskipTests=false -Dtest=JavadocMissingWhitespaceAfterAsteriskCheckTest
       - name: Run required full clean verification
